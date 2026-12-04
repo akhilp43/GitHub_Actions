@@ -107,6 +107,16 @@ jobs:
         run: |
           docker image inspect \
             "${IMAGE_NAME}:${GITHUB_SHA}"
+            
+      - name: Save Docker Image
+        run: docker save -o myapp.tar myapp:latest
+        
+      - name: Upload Docker Image Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: docker-image
+          path: myapp.tar
+          retention-days: 7
 
       - name: Run Docker Container
         run: |
