@@ -109,12 +109,12 @@ jobs:
             "${IMAGE_NAME}:${GITHUB_SHA}"
             
       - name: Save Docker Image
-        run: docker save -o myapp.tar myapp:latest
-        
+        run: docker save -o myapp.tar "${IMAGE_NAME}:${GITHUB_SHA}"
+
       - name: Upload Docker Image Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: docker-image
+          name: "${IMAGE_NAME}:${GITHUB_SHA}"
           path: myapp.tar
           retention-days: 7
 
